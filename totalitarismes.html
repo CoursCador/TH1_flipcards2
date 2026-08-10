@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Répondre et mémoriser — Les régimes totalitaires</title>
+<meta name="description" content="Auto-évaluation en 10 questions sur les régimes totalitaires des années 1930. Histoire, Terminale.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --aubergine:#5B2472;
+  --violet:#8B45A8;
+  --teal:#12707C;
+  --teal-pale:#E4F1F1;
+  --orange:#C4671A;
+  --orange-pale:#FBEFE1;
+  --encre:#231C2A;
+  --gris:#6B6273;
+  --papier:#F4F1F7;
+  --blanc:#FFFFFF;
+  --trait:#E3DCEA;
+}
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;
+  background:var(--papier);
+  color:var(--encre);
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  font-size:16px;
+  line-height:1.55;
+  padding-bottom:64px;
+}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px;}
+
+/* ---------- En-tête ---------- */
+header{
+  background:var(--aubergine);
+  color:#fff;
+  padding:34px 0 26px;
+  margin-bottom:0;
+}
+.eyebrow{
+  font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+  font-weight:600;color:#D9B8E8;margin:0 0 10px;
+}
+h1{
+  font-family:'Fraunces','Iowan Old Style',Georgia,serif;
+  font-weight:700;font-size:clamp(30px,7vw,44px);line-height:1.08;
+  margin:0 0 10px;letter-spacing:-.01em;
+}
+.sous{margin:0;color:#E2CFEC;font-size:15px;max-width:44ch;}
+
+/* ---------- Bilan (élément signature) ---------- */
+.bilan{
+  position:sticky;top:0;z-index:20;
+  background:var(--blanc);
+  border-bottom:1px solid var(--trait);
+  box-shadow:0 1px 14px rgba(35,28,42,.06);
+}
+.bilan-in{display:flex;align-items:center;gap:14px;padding:12px 18px;max-width:760px;margin:0 auto;}
+.jauge{
+  flex:1;height:10px;border-radius:99px;background:var(--trait);
+  display:flex;overflow:hidden;
+}
+.jauge span{display:block;width:0;transition:width .45s cubic-bezier(.2,.7,.2,1);}
+.jauge .ok{background:var(--teal);}
+.jauge .ko{background:var(--orange);}
+.chiffres{font-size:13px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums;}
+.chiffres b{color:var(--teal);}
+.chiffres i{color:var(--orange);font-style:normal;}
+.chiffres em{color:var(--gris);font-style:normal;font-weight:500;}
+.reset{
+  border:1px solid var(--trait);background:none;color:var(--gris);
+  font:inherit;font-size:12.5px;font-weight:600;padding:6px 11px;border-radius:99px;cursor:pointer;
+}
+.reset:hover{border-color:var(--violet);color:var(--violet);}
+
+/* ---------- Consigne ---------- */
+.consigne{
+  margin:26px 0 22px;padding:14px 16px;border-left:3px solid var(--violet);
+  background:var(--blanc);font-size:14.5px;color:var(--gris);border-radius:0 8px 8px 0;
+}
+.consigne strong{color:var(--encre);}
+
+/* ---------- Cartes ---------- */
+.card{margin-bottom:18px;}
+.flip{perspective:1600px;}
+.flip-inner{
+  display:grid;transform-style:preserve-3d;
+  transition:transform .6s cubic-bezier(.2,.75,.25,1);
+}
+.card.flipped .flip-inner{transform:rotateY(180deg);}
+.face{
+  grid-area:1/1;
+  -webkit-backface-visibility:hidden;backface-visibility:hidden;
+  background:var(--blanc);
+  border:1px solid var(--trait);
+  border-radius:14px;
+  padding:22px 22px 20px;
+  display:flex;flex-direction:column;
+  box-shadow:0 2px 10px rgba(35,28,42,.05);
+}
+.face.back{transform:rotateY(180deg);background:#FBF7FD;border-color:#E0CDEA;}
+.card.flipped .face.front{pointer-events:none;}
+
+.num{
+  font-size:11.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--violet);margin:0 0 10px;display:flex;align-items:center;gap:8px;
+}
+.num::after{content:"";flex:1;height:1px;background:var(--trait);}
+.q{
+  font-family:'Fraunces','Iowan Old Style',Georgia,serif;
+  font-size:20px;line-height:1.3;font-weight:500;margin:0 0 18px;flex:1;
+}
+.etiq{
+  font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--teal);margin:0 0 10px;
+}
+.rep{margin:0 0 18px;font-size:16px;flex:1;}
+.rep strong{color:var(--aubergine);}
+
+button{font-family:inherit;}
+.reveal{
+  align-self:flex-start;
+  background:var(--aubergine);color:#fff;border:0;border-radius:99px;
+  padding:11px 20px;font-size:14.5px;font-weight:600;cursor:pointer;
+  transition:background .2s,transform .12s;
+}
+.reveal:hover{background:var(--violet);}
+.reveal:active{transform:scale(.97);}
+
+.verdict{display:flex;gap:10px;flex-wrap:wrap;}
+.verdict button{
+  flex:1 1 150px;border-radius:10px;padding:11px 14px;font-size:14.5px;font-weight:600;
+  cursor:pointer;border:1.5px solid;background:var(--blanc);transition:background .18s,color .18s;
+}
+.v-ok{border-color:var(--teal);color:var(--teal);}
+.v-ok:hover,.v-ok.on{background:var(--teal);color:#fff;}
+.v-ko{border-color:var(--orange);color:var(--orange);}
+.v-ko:hover,.v-ko.on{background:var(--orange);color:#fff;}
+
+/* ---------- Panneau de retour ---------- */
+.feedback{
+  margin-top:-6px;border-radius:0 0 14px 14px;
+  border:1px solid;border-top:0;padding:18px 22px 20px;
+  font-size:15px;
+  animation:ouvre .35s cubic-bezier(.2,.75,.25,1);
+}
+.feedback[hidden]{display:none;}
+.feedback.plus{background:var(--teal-pale);border-color:#BFDDDE;}
+.feedback.corr{background:var(--orange-pale);border-color:#EFD5B4;}
+.feedback h3{
+  font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  margin:0 0 8px;
+}
+.feedback.plus h3{color:var(--teal);}
+.feedback.corr h3{color:var(--orange);}
+.feedback p{margin:0 0 10px;}
+.feedback p:last-child{margin-bottom:0;}
+.feedback b{font-weight:600;}
+@keyframes ouvre{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:none;}}
+
+/* ---------- Fin ---------- */
+.fin{
+  margin:30px 0 0;padding:22px;border-radius:14px;background:var(--aubergine);color:#fff;
+  animation:ouvre .4s;
+}
+.fin[hidden]{display:none;}
+.fin h2{font-family:'Fraunces',Georgia,serif;font-size:22px;margin:0 0 8px;font-weight:700;}
+.fin p{margin:0;color:#E2CFEC;font-size:15px;}
+
+footer{margin-top:34px;font-size:13px;color:var(--gris);text-align:center;}
+
+:focus-visible{outline:3px solid var(--violet);outline-offset:2px;border-radius:4px;}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important;}
+}
+@media (max-width:480px){
+  .face{padding:19px 18px 18px;}
+  .feedback{padding:16px 18px;}
+  .q{font-size:18.5px;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="eyebrow">Histoire · Terminale · H1, partie 2</p>
+    <h1>Les régimes totalitaires</h1>
+    <p class="sous">Années 1930 : dix questions pour vérifier ce que vous savez vraiment de l'URSS, de l'Italie et de l'Allemagne.</p>
+  </div>
+</header>
+
+<div class="bilan">
+  <div class="bilan-in">
+    <div class="jauge" role="img" aria-label="Progression">
+      <span class="ok" id="barOk"></span><span class="ko" id="barKo"></span>
+    </div>
+    <p class="chiffres" id="score"><em>0 / 10</em></p>
+    <button class="reset" id="reset" type="button">Recommencer</button>
+  </div>
+</div>
+
+<main class="wrap">
+  <p class="consigne">
+    <strong>Mode d'emploi.</strong> Répondez d'abord à voix haute ou par écrit, <em>puis</em> retournez la carte.
+    Dites ensuite honnêtement si vous aviez juste : vous recevrez un approfondissement, ou l'explication de l'erreur.
+    Tricher ici ne trompe que vous.
+  </p>
+
+  <div id="cartes"></div>
+
+  <div class="fin" id="fin" hidden>
+    <h2 id="finTitre"></h2>
+    <p id="finTexte"></p>
+  </div>
+
+  <footer>Manuel Hatier, chapitre 2 · Fiche de révision H1</footer>
+</main>
+
+<script>
+const Q = [
+{
+  q: "Qu'est-ce que la collectivisation des terres&nbsp;?",
+  r: "La suppression de la propriété privée agricole en URSS&nbsp;: à partir de <strong>1929</strong>, les paysans sont contraints de mettre en commun terres, bétail et outils dans des fermes collectives, les <strong>kolkhozes</strong>.",
+  plus: "<p>L'objectif est double&nbsp;: <b>économique</b> — dégager des surplus agricoles pour financer l'industrialisation — et <b>politique</b> — détruire la paysannerie indépendante, dernier groupe social échappant au contrôle du parti.</p><p>Le coût humain est immense&nbsp;: résistance paysanne, abattage du bétail, réquisitions, puis la <b>grande famine de 1932-1933</b> (environ 8&nbsp;millions de morts, en particulier en Ukraine).</p>",
+  corr: "<p>Deux mots suffisent, mais ils sont indispensables&nbsp;: <b>mise en commun forcée</b>. Sans l'idée de contrainte, la définition est fausse.</p><p>Ne confondez pas <b>kolkhoze</b> (ferme collective où les paysans mettent leurs biens en commun) et <b>sovkhoze</b> (ferme d'État où ils sont salariés). Date de départ&nbsp;: 1929.</p>"
+},
+{
+  q: "Qu'est-ce qu'un koulak&nbsp;?",
+  r: "Un <strong>paysan considéré comme aisé</strong> — propriétaire de sa terre, employant parfois de la main-d'œuvre — désigné par le régime stalinien comme ennemi de classe et réprimé massivement à partir de 1929.",
+  plus: "<p>La catégorie est largement une <b>construction politique</b>. Le mot signifie «&nbsp;poing&nbsp;» en russe&nbsp;; dans les faits, l'étiquette est collée à quiconque résiste à la collectivisation, y compris de très modestes paysans.</p><p>La «&nbsp;dékoulakisation&nbsp;» entraîne exécutions, confiscations et déportations vers la Sibérie et le <b>Goulag</b>. C'est un mécanisme totalitaire type&nbsp;: désigner un ennemi intérieur pour légitimer la terreur.</p>",
+  corr: "<p>Un koulak est un <b>paysan</b>, pas un bourgeois des villes ni un cadre du parti. C'est le point où l'erreur est la plus fréquente.</p><p>Retenez le couple&nbsp;: <b>collectivisation → dékoulakisation</b>. La seconde est la répression de ceux qui refusent la première.</p>"
+},
+{
+  q: "Combien y a-t-il de morts lors de la Grande Terreur de 1937-1938&nbsp;?",
+  r: "Environ <strong>750&nbsp;000 personnes exécutées</strong>, pour plus d'un million et demi d'arrestations. <em>Vérifiez le chiffre retenu dans votre cours&nbsp;: les estimations varient selon les sources.</em>",
+  plus: "<p>La Grande Terreur frappe d'abord l'appareil du régime lui-même&nbsp;: cadres du parti, officiers de l'Armée rouge — une large part de l'état-major est fusillée —, intellectuels et minorités nationales.</p><p>Elle s'accompagne des <b>procès de Moscou</b>, procès truqués où d'anciens compagnons de Lénine s'accusent eux-mêmes de complot. S'y ajoutent les millions de déportés au Goulag, qui ne figurent pas dans le chiffre des exécutions.</p>",
+  corr: "<p>Le risque n'est pas de se tromper de quelques milliers, c'est de confondre les <b>trois vagues</b> de violence stalinienne.</p><p>Fixez-les séparément&nbsp;: dékoulakisation (1929-1933), grande famine (1932-1933, environ 8&nbsp;millions de morts), Grande Terreur (1937-1938, environ 750&nbsp;000 exécutions). Trois moments, trois chiffres, trois cibles.</p>"
+},
+{
+  q: "Qu'est-ce que le fascisme en Italie&nbsp;?",
+  r: "Le <strong>régime totalitaire de droite</strong> instauré par Mussolini&nbsp;: nationalisme exalté, parti unique, culte du <strong>Duce</strong>, encadrement de toute la société et suppression des libertés.",
+  plus: "<p>Attention à la chronologie&nbsp;: Mussolini est président du Conseil dès 1922, mais devient dictateur avec les <b>lois fascistissimes de 1925-1926</b>. Le régime s'appuie sur l'OVRA (police politique), l'embrigadement de la jeunesse et une politique impériale (Éthiopie, 1936).</p><p>Les historiens le jugent souvent <b>moins abouti</b> que le nazisme&nbsp;: la monarchie et l'Église y conservent une place, et la suppression de la Chambre des députés n'intervient qu'en 1939.</p>",
+  corr: "<p>Trois marqueurs suffisent pour définir un totalitarisme&nbsp;: <b>parti unique, culte du chef, encadrement total de la société</b>. Appliquez-les ensuite au cas italien.</p><p>Erreur classique&nbsp;: dater le régime fasciste de 1922. L'arrivée au pouvoir (1922) n'est pas l'installation de la dictature (1925-1926).</p>"
+},
+{
+  q: "Que sont les Balillas&nbsp;?",
+  r: "L'<strong>organisation de jeunesse du régime fasciste italien</strong>, qui encadre les garçons dès l'enfance (Opera Nazionale Balilla).",
+  plus: "<p>Le nom vient d'un jeune Génois révolté contre l'occupant autrichien au XVIII<sup>e</sup>&nbsp;siècle. Uniformes, défilés, exercices militaires&nbsp;: l'enfant est formé à obéir et à combattre avant même d'être citoyen.</p><p>Chaque totalitarisme a son équivalent&nbsp;: <b>Komsomols</b> en URSS, <b>Jeunesses hitlériennes</b> en Allemagne. Ce parallèle est l'un des plus rentables en composition comparative.</p>",
+  corr: "<p>Mémo par la langue&nbsp;: Balilla, Duce, OVRA sont des mots <b>italiens</b>. Si le mot n'est ni russe ni allemand, cherchez du côté de l'Italie.</p><p>Le piège est d'attribuer les Balillas à l'Allemagne. Retenez le trio dans l'ordre&nbsp;: Komsomols (URSS) — Balillas (Italie) — Jeunesses hitlériennes (Allemagne).</p>"
+},
+{
+  q: "Que signifie «&nbsp;Führer&nbsp;»&nbsp;?",
+  r: "«&nbsp;<strong>Guide</strong>&nbsp;» ou «&nbsp;chef&nbsp;» en allemand. Hitler prend ce titre en <strong>1934</strong>, en cumulant les fonctions de chancelier et de président.",
+  plus: "<p>Le titre traduit le <b>Führerprinzip</b>&nbsp;: l'autorité descend du chef, et la loyauté envers sa personne prime sur la loi. Ce n'est pas un surnom, c'est un principe constitutionnel de fait.</p><p>Les trois régimes forgent le même mot dans leur langue&nbsp;: <b>Vojd</b> en URSS, <b>Duce</b> en Italie, <b>Führer</b> en Allemagne. Citer les trois montre que vous avez compris le culte de la personnalité comme un trait structurel, pas comme une anecdote.</p>",
+  corr: "<p>Le mot se <b>traduit</b>&nbsp;: guide, chef. Une réponse du type «&nbsp;c'est le nom donné à Hitler&nbsp;» ne répond pas à la question posée.</p><p>Deux dates à ne pas confondre&nbsp;: chancelier le <b>30 janvier 1933</b>, Führer en <b>août 1934</b>, à la mort du président Hindenburg.</p>"
+},
+{
+  q: "Où les nazis enferment-ils les individus jugés dangereux à partir de 1933&nbsp;?",
+  r: "Dans des <strong>camps de concentration</strong>, dont le premier, <strong>Dachau</strong>, ouvre dès mars 1933.",
+  plus: "<p>Y sont d'abord enfermés les <b>opposants politiques</b> — communistes, sociaux-démocrates, syndicalistes —, puis les catégories désignées comme «&nbsp;asociales&nbsp;», et de plus en plus de Juifs après 1938.</p><p>Distinction capitale pour la suite du programme&nbsp;: les camps de concentration (internement, travail forcé, mortalité élevée) ne sont pas les <b>centres de mise à mort</b>, créés pendant la guerre pour l'extermination.</p>",
+  corr: "<p>La réponse attendue est <b>camps de concentration</b>, pas «&nbsp;prisons&nbsp;» ni «&nbsp;camps de la mort&nbsp;».</p><p>Ne projetez pas la Shoah sur 1933&nbsp;: à cette date, il s'agit d'abord de <b>briser l'opposition politique</b> intérieure. Repère&nbsp;: Dachau, mars 1933.</p>"
+},
+{
+  q: "Combien de synagogues sont détruites lors de la nuit de Cristal&nbsp;?",
+  r: "Environ <strong>270 synagogues</strong> incendiées ou détruites, dans la nuit du <strong>9 au 10 novembre 1938</strong>. <em>Vérifiez le chiffre donné dans votre cours.</em>",
+  plus: "<p>Le pogrom fait aussi une centaine de morts, plus de 7&nbsp;000 commerces juifs saccagés — les éclats de verre donnent son nom à l'événement — et environ 30&nbsp;000 hommes juifs envoyés en camp de concentration.</p><p>Loin d'être spontané, il est <b>organisé par le régime</b>, qui impose ensuite une amende colossale à la communauté juive&nbsp;: les victimes paient les dégâts.</p>",
+  corr: "<p>Le nombre exact importe moins que le <b>basculement</b> qu'il illustre&nbsp;: on passe de l'antisémitisme légal (lois de Nuremberg, 1935) à la <b>violence physique organisée</b> par l'État.</p><p>Retenez au minimum la date, 9-10 novembre 1938, et l'idée d'un pogrom d'État.</p>"
+},
+{
+  q: "Que sont les Brigades internationales&nbsp;?",
+  r: "Des unités de <strong>volontaires étrangers</strong>, venus de nombreux pays combattre <strong>aux côtés des républicains espagnols</strong> contre les troupes de Franco, à partir de 1936.",
+  plus: "<p>Environ 35&nbsp;000 volontaires de plus de cinquante pays, largement encadrés par le <b>Komintern</b> soviétique.</p><p>En face, Franco reçoit un soutien bien plus lourd&nbsp;: la <b>légion Condor</b> allemande, qui bombarde Guernica en 1937, et un corps expéditionnaire italien. Ce déséquilibre, aggravé par la <b>non-intervention</b> française et britannique, explique en partie la défaite républicaine d'avril 1939.</p>",
+  corr: "<p>Deux éléments à ne pas inverser&nbsp;: ce sont des <b>volontaires étrangers</b>, et ils sont du côté <b>républicain</b> (le Frente Popular).</p><p>Face à eux, l'Allemagne et l'Italie soutiennent Franco. Une phrase-repère&nbsp;: la guerre d'Espagne est la répétition générale du conflit européen à venir.</p>"
+},
+{
+  q: "Que se passe-t-il à la conférence de Munich en 1938&nbsp;?",
+  r: "La France et le Royaume-Uni <strong>acceptent l'annexion des Sudètes</strong> tchécoslovaques par l'Allemagne, en échange de la promesse d'Hitler de s'en tenir là. C'est le symbole de la <strong>politique d'apaisement</strong>.",
+  plus: "<p>Deux absents lourds de sens&nbsp;: la <b>Tchécoslovaquie</b>, dont on démembre le territoire sans la consulter, et l'<b>URSS</b>, écartée des négociations — ce qui pèsera dans son rapprochement avec l'Allemagne en août 1939.</p><p>Hitler envahit le reste du pays en mars 1939, ruinant l'accord. Depuis, l'«&nbsp;esprit de Munich&nbsp;» désigne dans le débat politique la capitulation devant un régime agressif.</p>",
+  corr: "<p>Trois éléments à réunir&nbsp;: <b>septembre 1938</b>, les <b>Sudètes</b>, la reculade des démocraties.</p><p>Erreur à éviter&nbsp;: écrire que Munich déclenche la guerre. Munich la <b>retarde d'un an</b> tout en renforçant l'Allemagne — c'est précisément ce qui en fait un échec.</p>"
+}
+];
+
+const conteneur = document.getElementById('cartes');
+let etats = new Array(Q.length).fill(null);
+
+function construire(){
+  conteneur.innerHTML = '';
+  Q.forEach((item, i) => {
+    const art = document.createElement('article');
+    art.className = 'card';
+    art.innerHTML = `
+      <div class="flip">
+        <div class="flip-inner">
+          <div class="face front">
+            <p class="num">Question ${i+1} sur ${Q.length}</p>
+            <p class="q">${item.q}</p>
+            <button class="reveal" type="button" data-act="flip">Voir la réponse</button>
+          </div>
+          <div class="face back">
+            <p class="etiq">Réponse attendue</p>
+            <p class="rep">${item.r}</p>
+            <div class="verdict">
+              <button class="v-ok" type="button" data-act="ok">J'avais juste</button>
+              <button class="v-ko" type="button" data-act="ko">Je m'étais trompé</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="feedback" hidden></div>`;
+
+    art.addEventListener('click', e => {
+      const b = e.target.closest('button');
+      if(!b) return;
+      const act = b.dataset.act;
+      if(act === 'flip'){ art.classList.add('flipped'); }
+      if(act === 'ok' || act === 'ko'){
+        etats[i] = act;
+        art.querySelectorAll('.verdict button').forEach(x => x.classList.remove('on'));
+        b.classList.add('on');
+        const f = art.querySelector('.feedback');
+        const juste = act === 'ok';
+        f.className = 'feedback ' + (juste ? 'plus' : 'corr');
+        f.innerHTML = `<h3>${juste ? 'Pour aller plus loin' : 'Ce qu\'il faut corriger'}</h3>` + (juste ? item.plus : item.corr);
+        f.hidden = false;
+        majBilan();
+      }
+    });
+    conteneur.appendChild(art);
+  });
+}
+
+function majBilan(){
+  const ok = etats.filter(e => e === 'ok').length;
+  const ko = etats.filter(e => e === 'ko').length;
+  const n = Q.length;
+  document.getElementById('barOk').style.width = (ok/n*100) + '%';
+  document.getElementById('barKo').style.width = (ko/n*100) + '%';
+  const s = document.getElementById('score');
+  s.innerHTML = (ok+ko === 0)
+    ? '<em>0 / ' + n + '</em>'
+    : '<b>' + ok + ' juste' + (ok>1?'s':'') + '</b> · <i>' + ko + ' à revoir</i>';
+
+  const fin = document.getElementById('fin');
+  if(ok + ko === n){
+    let t, x;
+    if(ok >= 9){ t = 'Chapitre solide.'; x = 'Vous pouvez passer à l\'entraînement rédigé : reprenez le schéma de la fiche et racontez l\'engrenage de la crise en dix lignes, sans notes.'; }
+    else if(ok >= 6){ t = 'Les repères sont là.'; x = 'Reprenez uniquement les ' + ko + ' question' + (ko>1?'s':'') + ' en orange, puis refaites la série demain : c\'est le deuxième passage qui fixe la mémoire.'; }
+    else { t = 'À retravailler avant le contrôle.'; x = 'Relisez la partie « L\'essentiel du chapitre » de votre fiche, complétez les notions-clés, puis revenez ici. Viser la moitié des réponses justes au prochain essai est un objectif raisonnable.'; }
+    document.getElementById('finTitre').textContent = t;
+    document.getElementById('finTexte').textContent = x;
+    fin.hidden = false;
+  } else {
+    fin.hidden = true;
+  }
+}
+
+document.getElementById('reset').addEventListener('click', () => {
+  etats = new Array(Q.length).fill(null);
+  construire();
+  majBilan();
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+construire();
+majBilan();
+</script>
+</body>
+</html>
